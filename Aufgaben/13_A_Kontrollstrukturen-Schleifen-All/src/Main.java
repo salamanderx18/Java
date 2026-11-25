@@ -73,12 +73,36 @@ public class Main {
         //      Example: n = 7 -> "It's a prime number!"
         //      Example: n = 10 -> "It's not a prime number!"
 
-        int n = 7; // change this value from prime to not prime to test
+        //int n = 7; // change this value from prime to not prime to test
         // Your code here
+        /*if (n % 2 == 0 || n % 3 == 0 || n % 5 == 0 || n % 7 == 0) {
+
+            System.out.println("It's not a prime number");
+        }
+        else if (n > 7 && n < 100) {
+            System.out.println("It's a prime number");
+        } */
+
+        int n = 7;
+        boolean notPrime = false;
+
+        for (int i = 2; i < n; i++) {
+            if (n % i == 0 ) {
+                notPrime = true;
+            }
+        }
+        if (notPrime) {
+            System.out.println("It's not a prime number");
+        }
+        else {
+            System.out.println("It's a prime number");
+        }
+
 
 
         //--------------------------------------------------------------------------------------------------------------
         System.out.println("Exercise 04");  // Challenge+!
         // 04. Print all prime numbers from 2-100.
+
     }
 }
