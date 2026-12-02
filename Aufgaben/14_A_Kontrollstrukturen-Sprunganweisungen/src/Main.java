@@ -171,11 +171,11 @@ public class Main {
         //      Let the user know how to quit the program
 
         // Solve this task without controlling a boolean, but with a break instead.
-        int n = scanner.nextInt();
 
-        while (n != 0) {
+
+        while (true) {
             System.out.println("Enter a number (0 to quit):");
-            n = scanner.nextInt();
+            int n = scanner.nextInt();
             if (n == 0) {
                 break;
             }
@@ -231,6 +231,40 @@ public class Main {
         //      The sum of the 2 negative numbers is: -20
         //      The total sum is positive: 42
 
+        int positiveSum = 0;
+        int negativeSum = 0;
+        int positiveCount = 0;
+        int negativeCount = 0;
+
+        while (true) {
+            System.out.println("Type in a number (0=exit):");
+            int number = scanner.nextInt();
+
+            if (number == 0) {
+                break;
+            } else if (number > 0) {
+                positiveSum += number;
+                positiveCount++;
+            } else {
+                negativeSum += number;
+                negativeCount++;
+            }
+        }
+
+        System.out.println("Calculating numbers first...");
+        System.out.println("The sum of the " + positiveCount + " positive numbers is: " + positiveSum);
+        System.out.println("The sum of the " + negativeCount + " negative numbers is: " + negativeSum);
+
+        int totalSum = positiveSum + negativeSum;
+
+        if (totalSum > 0) {
+            System.out.println("The total sum is positive: " + totalSum);
+        } else if (totalSum < 0) {
+            System.out.println("The total sum is negative: " + totalSum);
+        } else {
+            System.out.println("The total sum is zero: " + totalSum);
+        }
+
 
         //--------------------------------------------------------------------------------------------------------------
         System.out.println("Exercise 05");
@@ -251,7 +285,20 @@ public class Main {
         }
 
 
-        */
+           */
+        System.out.println("Exercise 05");
+
+        int countingNumber = 0;
+
+        while(countingNumber <= 10) {
+            if(countingNumber == 5) {
+                System.out.println("Skipping number 5...");
+                countingNumber++; // <- Hier hochzählen, bevor übersprungen wird
+                continue;
+            }
+            System.out.println("Number: " + countingNumber);
+            countingNumber++;
+        }
 
         //--------------------------------------------------------------------------------------------------------------
         System.out.println("Exercise 06");
@@ -262,7 +309,30 @@ public class Main {
         //      Use a for loop, and make sure to use both continue and break statements.
         //      Calculate and print the sum of all odd squares (should be 365)
 
+        System.out.println("Exercise 06");
 
+        int oddSquaresSum = 0;
+
+        for (int i = 1; i <= 20; i++) {
+
+            if (i % 3 == 0) {
+                continue;
+            }
+
+            int square = i * i;
+
+            if (square > 200) {
+                break;
+            }
+
+            System.out.println("Square of " + i + " is: " + square);
+
+            if (square % 2 != 0) {
+                oddSquaresSum += square;
+            }
+        }
+
+        System.out.println("Sum of all odd squares: " + oddSquaresSum);
         //--------------------------------------------------------------------------------------------------------------
         System.out.println("Exercise 07");
         // 07.  Print Prime Numbers:
@@ -292,8 +362,20 @@ public class Main {
         //      Example output:
         //      The smallest divisor of 1337 is: 7
 
+        System.out.println("Exercise 08");
+
         int number = 1337;
         int smallestDivisor = 1;
+
+        for (int i = 2; i <= number; i++) {
+            if (number % i == 0) {
+                smallestDivisor = i;
+                break;
+            }
+        }
+
+        System.out.println("The smallest divisor of " + number + " is: " + smallestDivisor);
+
 
         // Your solution here
 
@@ -310,14 +392,31 @@ public class Main {
         //      Example output:
         //      The Greatest Common Divisor (GCD) of 24 and 36 is: 12
 
-        int number1Ex9 = 24;
-        int number2Ex9 = 36;
 
         int gcd = 1; // GCD for the above numbers would be 12.
+        System.out.println("Exercise 09");
 
-        // Your solution here
+        int number1Ex9 = 24;
+        int number2Ex9 = 36;
+        
+
+
+        int smallerNumber = number1Ex9;
+        if (number2Ex9 < number1Ex9) {
+            smallerNumber = number2Ex9;
+        }
+
+        for (int i = smallerNumber; i >= 1; i--) {
+            if (number1Ex9 % i == 0 && number2Ex9 % i == 0) {
+                gcd = i;
+                break;
+            }
+        }
 
         System.out.println("The Greatest Common Divisor (GCD) of " + number1Ex9 + " and " + number2Ex9 + " is: " + gcd);
+        // Your solution here
+
+
 
     }
 }
